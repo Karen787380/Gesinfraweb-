@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boleta: {{ estudiante.usuario.last_name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #f5f5f5; /* Fondo gris en pantalla para resaltar la hoja */
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .hoja-a4 {
+            background-color: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .header-colegio {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .header-colegio h1 {
+            font-size: 24px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin: 0;
+        }
+        .info-box {
+            margin-bottom: 20px;
+        }
+        .table-notas th {
+            background-color: #e9ecef !important; 
+            /* Esto fuerza al navegador a imprimir el color de fondo gris */
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact;
+        }
+        .firma-box {
+            margin-top: 80px;
+            text-align: center;
+        }
+        .linea-firma {
+            border-top: 1px solid #000;
+            width: 40%;
+            margin: 0 auto;
+            padding-top: 5px;
+        }
+        .btn-flotantes {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        /* --- ESTILOS EXCLUSIVOS PARA CUANDO SE IMPRIME --- */
+        @media print {
+            body {
+                background-color: white;
+                margin: 0;
+            }
+            .hoja-a4 {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border: none;
+            }
+            .btn-flotantes {
+                display: none !important; /* Oculta los botones al imprimir */
+            }
+            @page {
+                margin: 2cm;
+                size: A4;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="btn-flotantes">
+        <button onclick="window.print()" class="btn btn-primary btn-lg shadow">
+            <i class="fas fa-print"></i> Imprimir / Guardar PDF
+        </button>
+        <button onclick="window.close()" class="btn btn-secondary btn-lg shadow">
+            Cerrar
+        </button>
+    </div>
+
+    <div class="hoja-a4">
+        <div class="header-colegio">
+            <h1>Unidad Educativa "Mi Colegio"</h1>
+            <p class="mb-0">Informe de Rendimiento Académico</p>
+            <p class="small">Año Lectivo: {{ curso.año_lectivo }}</p>
+        </div>
+
+        <div class="row info-box">
+            <div class="col-6">
+                <p><strong>Estudiante:</strong> {{ estudiante.usuario.last_name }} {{ estudiante.usuario.first_name }}</p>
+                <p><strong>Cédula:</strong> {{ estudiante.cedula }}</p>
+            </div>
+            <div class="col-6 text-end">
+                <p><strong>Curso:</strong> {{ curso.nombre }}</p>
+                <p><strong>Fecha:</strong> {{ fecha|date:"d/m/Y" }}</p>
+            </div>
+        </div>
+
+        <h5 class="mt-4 border-bottom">1. Actividades Formativas (70%)</h5>
+        <table class="table table-bordered table-sm table-notas">
+            <thead>
+                <tr>
+                    <th>Detalle</th>
+                    <th class="text-center" width="100">Nota</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for act in detalles_actividades %}
+                <tr>
+                    <td>
+                        {{ act.observaciones|default:"Actividad de clase" }}
+                        <small class="text-muted">({{ act.fecha_registro|date:"d/m" }})</small>
+                    </td>
+                    <td class="text-center">{{ act.nota }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2" class="text-center text-muted">Sin actividades registradas</td></tr>
+                {% endfor %}
+                <tr class="fw-bold bg-light">
+                    <td class="text-end">Promedio Parcial:</td>
+                    <td class="text-center">{{ prom_actividades }}</td>
+                </tr>
+                <tr class="fw-bold bg-light">
+                    <td class="text-end">Ponderado (70%):</td>
+                    <td class="text-center">{{ ponderado_70 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h5 class="mt-4 border-bottom">2. Evaluación Sumativa (30%)</h5>
+        <table class="table table-bordered table-sm table-notas">
+            <tbody>
+                <tr>
+                    <td>Proyecto Final / Integrador</td>
+                    <td class="text-center" width="100">{{ nota_proyecto }}</td>
+                </tr>
+                <tr>
+                    <td>Examen Trimestral</td>
+                    <td class="text-center">{{ nota_examen }}</td>
+                </tr>
+                <tr class="fw-bold bg-light">
+                    <td class="text-end">Ponderado (30%):</td>
+                    <td class="text-center">{{ ponderado_30 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert {% if nota_final >= 7 %}alert-success{% else %}alert-danger{% endif %} mt-4 text-center border-dark">
+            <h4 class="mb-0">
+                PROMEDIO FINAL: <strong>{{ nota_final }} / 10</strong>
+                <br>
+                <small style="font-size: 0.6em">
+                    ESTADO: {% if nota_final >= 7 %}APROBADO{% else %}REPROBADO{% endif %}
+                </small>
+            </h4>
+        </div>
+
+        <div class="firma-box">
+            <div class="linea-firma"></div>
+            <p><strong>Prof. {{ curso.profesor.usuario.first_name }} {{ curso.profesor.usuario.last_name }}</strong></p>
+            <p class="text-muted small">Docente / Tutor</p>
+        </div>
+        
+        <div class="text-center fixed-bottom position-absolute mb-4 small text-muted">
+            <p>Documento generado por el sistema el {{ fecha|date:"d/m/Y H:i" }}</p>
+        </div>
+    </div>
+
+</body>
+</html>

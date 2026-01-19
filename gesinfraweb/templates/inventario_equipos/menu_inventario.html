@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 20px auto; padding: 0 20px;">
+    <a href="{% url 'home' %}" style="display: inline-flex; align-items: center; text-decoration: none; background-color: #34495e; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold; transition: 0.3s;">
+         Volver al Menú Principal del Sistema
+    </a>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <h1 style="color: #2c3e50;">Módulo de Gestión Tecnológica</h1>
+    <p>Seleccione el área que desea administrar</p>
+</div>
+
+<div style="display: flex; justify-content: center; gap: 20px; margin-top: 40px; padding: 20px; flex-wrap: wrap;">
+    
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 280px; text-align: center; border-top: 5px solid #0066ff;">
+        <span style="font-size: 50px;">💻</span>
+        <h3>Inventario</h3>
+        <p style="font-size: 0.9rem; color: #666;">Gestión de hardware y equipos.</p>
+        <a href="{% url 'inventario_equipos:lista_equipos' %}" style="background: #0066ff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">Acceder</a>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 280px; text-align: center; border-top: 5px solid #f39c12;">
+        <span style="font-size: 50px;">🔧</span>
+        <h3>Mantenimiento</h3>
+        <p style="font-size: 0.9rem; color: #666;">Equipos en reparación y soporte.</p>
+        <a href="{% url 'inventario_equipos:lista_mantenimientos' %}" style="background: #f39c12; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">Acceder</a>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 280px; text-align: center; border-top: 5px solid #27ae60;">
+        <span style="font-size: 50px;">🌐</span>
+        <h3>Redes</h3>
+        <p style="font-size: 0.9rem; color: #666;">Infraestructura e IPs.</p>
+        <a href="{% url 'inventario_equipos:lista_redes' %}" style="background: #27ae60; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">Acceder</a>
+    </div>
+
+</div>
+{% endblock %}

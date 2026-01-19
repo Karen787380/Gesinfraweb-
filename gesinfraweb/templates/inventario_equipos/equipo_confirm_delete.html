@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Equipo</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; margin-top: 50px; }
+        .card { border: 1px solid #dc3545; padding: 20px; border-radius: 8px; text-align: center; }
+        .btn-danger { background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>¿Estás seguro?</h1>
+        <p>Estás a punto de eliminar el equipo: <strong>{{ equipo }}</strong>. Esta acción no se puede deshacer.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Sí, eliminar definitivamente</button>
+            <a href="{% url 'inventario_equipos:lista_equipos' %}" style="margin-left:15px;">Cancelar y volver</a>
+        </form>
+    </div>
+</body>
+</html>

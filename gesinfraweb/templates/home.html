@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - GESINFRA-WEB{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos para el cuerpo de la página principal */
+    .hero-section {
+        background-color: #fff;
+        padding: 60px 20px;
+        text-align: center;
+        border-bottom: 1px solid #e1e4e8;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .hero-section p {
+        font-size: 1.1rem;
+        color: #586069;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Contenedor de Tarjetas (Cards) */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .module-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        text-decoration: none;
+        color: #333;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #eaecef;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 280px; /* Altura uniforme para todas las tarjetas */
+    }
+
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        border-color: #3498db;
+    }
+
+    .module-card .icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .module-card h3 {
+        margin: 10px 0;
+        color: #2c3e50;
+        font-size: 1.35rem; /* Ajustado para que quepa bien el texto largo */
+    }
+
+    .module-card p {
+        color: #6a737d;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .btn-action {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: bold;
+        display: inline-block;
+        transition: background 0.3s;
+    }
+
+    .module-card:hover .btn-action {
+        background-color: #2980b9;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <h1>Bienvenido a GESINFRA-WEB</h1>
+    <p>Plataforma centralizada para la administración de servicios académicos e infraestructura tecnológica.</p>
+</section>
+
+<div class="dashboard-grid">
+    <a href="#" class="module-card">
+        <div>
+            <div class="icon">📝</div>
+            <h3>Registro de Calificaciones</h3>
+            <p>Gestión de notas, actas académicas y seguimiento del rendimiento estudiantil por periodos.</p>
+        </div>
+        <span class="btn-action">Ingresar Notas</span>
+    </a>
+
+    <a href="{% url 'inventario_equipos:menu_principal' %}" class="module-card">
+        <div>
+            <div class="icon">💻</div>
+            <h3>Inventario de Equipos</h3>
+            <p>Control de hardware, asignación de activos tecnológicos y gestión de mantenimientos.</p>
+        </div>
+        <span class="btn-action">Ver Inventario</span>
+    </a>
+
+    <a href="#" class="module-card">
+        <div>
+            <div class="icon">♿</div>
+            <h3>Accesibilidad</h3>
+            <p>Monitoreo de estándares de accesibilidad y cumplimiento de normativas en la infraestructura física.</p>
+        </div>
+        <span class="btn-action">Ir a Accesibilidad</span>
+    </a>
+</div>
+{% endblock %}
