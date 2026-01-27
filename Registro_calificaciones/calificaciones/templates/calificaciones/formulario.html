@@ -1,0 +1,62 @@
+<!-- calificaciones/templates/calificaciones/formulario.html -->
+{% extends 'calificaciones/base.html' %}
+
+{% block title %}Crear Calificación{% endblock %}
+
+{% block content %}
+<div class="main-content" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #2c3e50; margin-bottom: 30px; text-align: center;">➕ Nueva Calificación</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50;">
+                Usuario que registra:
+            </label>
+            {{ form.Usuario_Registro }}
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50;">
+                Asignatura:
+            </label>
+            {{ form.Asignatura }}
+            <small style="display: block; color: #666; margin-top: 5px;">
+                Ej: Matemática, Programación Web, Estudios Sociales
+            </small>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50;">
+                Nota Obtenida (0.00 - 20.00):
+            </label>
+            {{ form.Nota_Obtenida }}
+            <small style="display: block; color: #666; margin-top: 5px;">
+                Ingrese la nota con dos decimales, ej: 18.50, 15.75, 20.00
+            </small>
+        </div>
+        
+        <div style="margin-bottom: 30px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50;">
+                Fecha de Evaluación:
+            </label>
+            {{ form.Fecha_Evaluacion }}
+        </div>
+        
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 40px;">
+            <button type="submit" 
+                    style="padding: 15px 40px; background: #2ecc71; color: white; border: none; 
+                           border-radius: 5px; cursor: pointer; font-size: 18px; font-weight: 600;">
+                💾 Guardar Calificación
+            </button>
+            
+            <a href="{% url 'lista_calificaciones' %}" 
+               style="padding: 15px 40px; background: #95a5a6; color: white; text-decoration: none; 
+                      border-radius: 5px; font-size: 18px; text-align: center;">
+                ↩️ Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
