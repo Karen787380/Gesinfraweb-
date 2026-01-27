@@ -4,9 +4,6 @@ from . import views
 app_name = 'inventario_equipos'
 
 urlpatterns = [
-    # Menú Principal de Tecnología
-    path('menu/', views.menu_inventario, name='menu_principal'),
-
     # Equipos
     path('equipos/', views.lista_equipos, name='lista_equipos'),
     path('equipos/crear/', views.crear_equipo, name='crear_equipo'),

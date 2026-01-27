@@ -54,19 +54,13 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'gesinfraweb.urls'
 
-import os
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # ← Esto es crucial
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -81,17 +75,12 @@ WSGI_APPLICATION = 'gesinfraweb.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# COMENTA o ELIMINA cualquier configuración de PostgreSQL
-# Y CONFIGURA SOLO SQLite:
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
-# ⚠️ ASEGÚRATE DE QUE NO HAY OTRA CONFIGURACIÓN DATABASES EN EL ARCHIVO
 
 
 # Password validation
@@ -134,10 +123,3 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-# settings.py
-
-# Al iniciar sesión, ir al menú principal (que llamaremos 'home')
-LOGIN_REDIRECT_URL = 'home' 
-
-# Al cerrar sesión, volver a la pantalla de login (que ahora será la principal)
-LOGOUT_REDIRECT_URL = 'login'
