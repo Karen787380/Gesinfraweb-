@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Listado de Equipos - GesInfraWeb</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .btn-nuevo { 
+            display: inline-block; 
+            background: #28a745; 
+            color: white; 
+            padding: 10px 15px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            margin-bottom: 20px;
+        }
+        .btn-nuevo:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <h1>📋 Listado de Equipos</h1>
+    
+    <a href="{% url 'crear_equipo' %}" class="btn-nuevo">➕ Nuevo Equipo</a>
+    
+    {% if equipos %}
+    <table>
+        <thead>
+            <tr>
+                <th>N° Inventario</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Responsable</th>
+                <th>Fecha Registro</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equipo in equipos %}
+            <tr>
+                <td>{{ equipo.numero_inventario }}</td>
+                <td>{{ equipo.descripcion }}</td>
+                <td>${{ equipo.precio_adquisicion }}</td>
+                <td>{{ equipo.usuario_responsable.username }}</td>
+                <td>{{ equipo.fecha_registro|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay equipos registrados. ¡Crea el primero!</p>
+    {% endif %}
+</body>
+</html>
