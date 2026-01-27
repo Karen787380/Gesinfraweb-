@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Estudiantes</title>
+</head>
+<body>
+    <h1>Lista de Estudiantes</h1>
+    
+    {% if messages %}
+    <div>
+        {% for message in messages %}
+        <div style="background-color: {% if message.tags == 'success' %}lightgreen{% else %}lightcoral{% endif %}; padding: 10px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <table border="1">
+        <tr>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Fecha Nacimiento</th>
+            <th>Acciones</th>
+        </tr>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.nombres }}</td>
+            <td>{{ estudiante.apellidos }}</td>
+            <td>{{ estudiante.fecha_nacimiento }}</td>
+            <td>
+                <a href="{% url 'Estudiante_:estudiante_editar' estudiante.id %}">Editar</a> |
+                <a href="{% url 'Estudiante_:estudiante_eliminar' estudiante.id %}" onclick="return confirm('¿Eliminar estudiante?')">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay estudiantes registrados</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <br>
+    <a href="{% url 'Estudiante_:estudiante_crear' %}">Crear nuevo estudiante</a> |
+    <a href="{% url 'Estudiante_:inicio' %}">Volver al inicio</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<html>
+<head>
+    <title>Mi primera aplicación con Django</title>
+</head>
+<body>
+
+    Estudiante crear
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="id_nombres">Nombres:</label>
+        <input type="text" name="nombres" id="id_nombres" maxlength="200" required>
+
+        <label for="id_apellidos">Apellidos:</label>
+        <input type="text" name="apellidos" id="id_apellidos" maxlength="200" required>
+
+        <label for="id_fecha_nacimiento">Fecha de Nacimiento:</label>
+        <input type="date" name="fecha_nacimiento" id="id_fecha_nacimiento" required>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+</body>
+</html>
